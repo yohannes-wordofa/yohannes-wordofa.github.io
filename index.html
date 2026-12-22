@@ -209,3 +209,148 @@
 
 </body>
 </html>
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yohannes Wordofa | IT & Future Developer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121316;
+      color: #f1f5f9;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.15), transparent 45%),
+                        radial-gradient(circle at 60% 70%, rgba(234, 179, 8, 0.12), transparent 40%);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 8%;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .logo { font-weight: 700; font-size: 18px; letter-spacing: 0.5px; color: #fff; }
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 70px 8%;
+      gap: 40px;
+    }
+    .hero-left { flex: 1; min-width: 300px; }
+    .hero-right { flex: 1; min-width: 300px; }
+
+    /* Profile Photo Styling */
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.2);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 440px;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn:hover { background-color: rgba(255,255,255,0.16); }
+
+    .info-panel {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 32px;
+      border-radius: 12px;
+    }
+    .info-panel h2 { font-size: 20px; font-weight: 400; margin-bottom: 16px; color: #e2e8f0; }
+    .skill-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.07);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin: 4px 4px 4px 0;
+      color: #cbd5e1;
+    }
+    #status-msg { margin-top: 16px; color: #eab308; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">yohannes.</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="https://github.com" target="_blank">GitHub ↗️</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="about">
+    <div class="hero-left">
+      <img src="profile.jpg" alt="Yohannes Wordofa" class="profile-pic">
+      <h1>technology that builds real solutions</h1>
+      <p class="subtitle">
+        IT Technician based in Valais, Switzerland. Transitioning into modern web development, automation, and AI-assisted systems.
+      </p>
+      <button class="btn" onclick="showContact()">View Contact & Status &nbsp; →</button>
+      <p id="status-msg"></p>
+    </div>
+
+    <div class="hero-right" id="skills">
+      <div class="info-panel">
+        <h2>Core Stack & Focus</h2>
+        <div class="skill-tag">HTML5 & CSS3</div>
+        <div class="skill-tag">JavaScript</div>
+        <div class="skill-tag">Git & GitHub</div>
+        <div class="skill-tag">IT Infrastructure</div>
+        <div class="skill-tag">AI & Automation</div>
+        <p class="subtitle" style="margin-top: 20px; margin-bottom: 0; font-size: 14px;">
+          Languages: English (Fluent), French (B1), Amharic, Tigrigna.<br>
+          Currently preparing for Powercoders Talent Bridge 2027.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showContact() {
+      document.getElementById("status-msg").innerText = "📍 Sion, Switzerland | Available for 2027 IT & Automation opportunities.";
+    }
+  </script>
+
+</body>
+</html>
