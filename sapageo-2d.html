@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SapaGeo 2D — Trilingual Geometry Calculator</title>
+  <style>
+    :root {
+      --card-bg: rgba(30, 41, 59, 0.78);
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #38bdf8;
+      --accent: #818cf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Ethiopic', sans-serif;
+      background: radial-gradient(circle at top left, #1e1b4b, #0f172a 55%, #020617);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .logo { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.5px; }
+    .logo span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+    .lang-switcher {
+      display: flex;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #0f172a;
+    }
+    .controls-grid, .inputs-grid, .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    select, input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+    .visual-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      height: 130px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .result-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .result-card.highlight {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+    }
+    .result-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .result-value { font-size: 1.4rem; color: var(--primary); }
+    .formula-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .app-footer { margin-top: 10px; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+    .app-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    @media (max-width: 480px) {
+      .controls-grid, .inputs-grid, .results-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <h1 class="logo">SapaGeo <span>2D</span></h1>
+        <p id="subtitle" class="subtitle">Calculateur interactif de périmètre et d'aire</p>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="am">አማርኛ</button>
+      </div>
+    </header>
+
+    <section class="controls-grid">
+      <div class="control-group">
+        <label id="lbl-shape" for="shape-select">Forme géométrique</label>
+        <select id="shape-select">
+          <option value="square">Carré</option>
+          <option value="rectangle">Rectangle</option>
+          <option value="triangle">Triangle</option>
+          <option value="rhombus">Losange</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label id="lbl-unit" for="unit-select">Unité</label>
+        <select id="unit-select">
+          <option value="mm">mm</option>
+          <option value="cm" selected>cm</option>
+          <option value="dm">dm</option>
+          <option value="m">m</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="visual-box" id="shape-visual"></section>
+    <section class="inputs-grid" id="inputs-container"></section>
+
+    <section class="results-grid">
+      <div class="result-card">
+        <span id="lbl-perim" class="result-label">Périmètre (P)</span>
+        <strong id="res-perim" class="result-value">—</strong>
+        <small id="formula-perim" class="formula-hint"></small>
+      </div>
+      <div class="result-card highlight">
+        <span id="lbl-area" class="result-label">Aire (A)</span>
+        <strong id="res-area" class="result-value">—</strong>
+        <small id="formula-area" class="formula-hint"></small>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Built by <a href="index.html">Yohannes Wordofa</a> • Sierre, Switzerland</p>
+    </footer>
+  </main>
+
+  <script>
+    const translations = {
+      fr: {
+        subtitle: "Calculateur interactif de périmètre et d'aire",
+        lblShape: "Forme géométrique",
+        lblUnit: "Unité",
+        lblPerim: "Périmètre (P)",
+        lblArea: "Aire (A)",
+        shapes: { square: "Carré", rectangle: "Rectangle", triangle: "Triangle", rhombus: "Losange" },
+        fields: {
+          side: "Côté (c)", length: "Longueur (L)", width: "Largeur (l)",
+          base: "Base (b)", height: "Hauteur (h)", sideA: "Côté a", sideC: "Côté c",
+          diagBig: "Grande diagonale (D)", diagSmall: "Petite diagonale (d)"
+        }
+      },
+      en: {
+        subtitle: "Interactive Perimeter & Area Calculator",
+        lblShape: "Geometric Shape",
+        lblUnit: "Unit",
+        lblPerim: "Perimeter (P)",
+        lblArea: "Area (A)",
+        shapes: { square: "Square", rectangle: "Rectangle", triangle: "Triangle", rhombus: "Rhombus" },
+        fields: {
+          side: "Side (c)", length: "Length (L)", width: "Width (w)",
+          base: "Base (b)", height: "Height (h)", sideA: "Side a", sideC: "Side c",
+          diagBig: "Long diagonal (D)", diagSmall: "Short diagonal (d)"
+        }
+      },
+      am: {
+        subtitle: "የዙሪያ እና የስፋት መለኪያ ካልኩሌተር",
+        lblShape: "የጂኦሜትሪ ቅርጽ",
+        lblUnit: "መለኪያ (Unit)",
+        lblPerim: "ዙሪያ / ፔሪሜትር (P)",
+        lblArea: "ስፋት / ኤሪያ (A)",
+        shapes: { square: "ካሬ (Square)", rectangle: "ሬክታንግል (Rectangle)", triangle: "ሶስት ማዕዘን (Triangle)", rhombus: "ሮምበስ (Rhombus)" },
+        fields: {
+          side: "ጎን (c)", length: "ርዝመት (L)", width: "ወርድ (l)",
+          base: "መሰረት (b)", height: "ቁመት (h)", sideA: "ጎን a", sideC: "ጎን c",
+          diagBig: "ትልቁ ሰያፍ መስመር (D)", diagSmall: "ትንሹ ሰያፍ መስመር (d)"
+        }
+      }
+    };
+
+    const shapeConfigs = {
+      square: {
+        inputs: [{ id: "side", defaultVal: 5 }],
+        svg: '<svg width="90" height="90" viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3" rx="4"/></svg>',
+        calc: function(v) {
+          return { perim: 4 * v.side, area: v.side * v.side, fPerim: "P = 4 × c", fArea: "A = c × c" };
+        }
+      },
+      rectangle: {
+        inputs: [{ id: "length", defaultVal: 8 }, { id: "width", defaultVal: 4 }],
+        svg: '<svg width="130" height="80" viewBox="0 0 140 80"><rect x="10" y="12" width="120" height="56" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3" rx="4"/></svg>',
+        calc: function(v) {
+          return { perim: 2 * (v.length + v.width), area: v.length * v.width, fPerim: "P = 2 × (L + l)", fArea: "A = L × l" };
+        }
+      },
+      triangle: {
+        inputs: [{ id: "base", defaultVal: 6 }, { id: "height", defaultVal: 4 }, { id: "sideA", defaultVal: 5 }, { id: "sideC", defaultVal: 5 }],
+        svg: '<svg width="110" height="90" viewBox="0 0 120 95"><polygon points="60,12 15,82 105,82" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3"/><line x1="60" y1="12" x2="60" y2="82" stroke="#818cf8" stroke-width="2" stroke-dasharray="4"/></svg>',
+        calc: function(v) {
+          return { perim: v.base + v.sideA + v.sideC, area: (v.base * v.height) / 2, fPerim: "P = b + a + c", fArea: "A = (b × h) / 2" };
+        }
+      },
+      rhombus: {
+        inputs: [{ id: "diagBig", defaultVal: 8 }, { id: "diagSmall", defaultVal: 6 }, { id: "side", defaultVal: 5 }],
+        svg: '<svg width="110" height="90" viewBox="0 0 120 95"><polygon points="60,10 105,47 60,85 15,47" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3"/><line x1="60" y1="10" x2="60" y2="85" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4"/><line x1="15" y1="47" x2="105" y2="47" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4"/></svg>',
+        calc: function(v) {
+          return { perim: 4 * v.side, area: (v.diagBig * v.diagSmall) / 2, fPerim: "P = 4 × c", fArea: "A = (D × d) / 2" };
+        }
+      }
+    };
+let currentLang = "fr";
+const shapeSelect = document.getElementById("shape-select");
+const unitSelect = document.getElementById("unit-select");
+const inputsContainer = document.getElementById("inputs-container");
+const visualBox = document.getElementById("shape-visual");
+function updateLanguage(lang) {
+currentLang = lang;
+const t = translations[lang];
+document.getElementById("subtitle").textContent = t.subtitle;
+document.getElementById("lbl-shape").textContent = t.lblShape;
+document.getElementById("lbl-unit").textContent = t.lblUnit;
+document.getElementById("lbl-perim").textContent = t.lblPerim;
+document.getElementById("lbl-area").textContent = t.lblArea;
+Array.from(shapeSelect.options).forEach(function(opt) {
+opt.textContent = t.shapes[opt.value];
+});
+renderInputs();
+}
+function renderInputs() {
+const shape = shapeSelect.value;
+const config = shapeConfigs[shape];
+const t = translations[currentLang];
+visualBox.innerHTML = config.svg;
+inputsContainer.innerHTML = "";
+config.inputs.forEach(function(field) {
+const wrapper = document.createElement("div");
+wrapper.className = "control-group";
+const label = document.createElement("label");
+label.setAttribute("for", "inp-" + field.id);
+label.textContent = t.fields[field.id];
+const input = document.createElement("input");
+input.type = "number";
+input.id = "inp-" + field.id;
+input.min = "0";
+input.step = "any";
+input.value = field.defaultVal;
+input.addEventListener("input", calculate);
+wrapper.appendChild(label);
+wrapper.appendChild(input);
+inputsContainer.appendChild(wrapper);
+});
+calculate();
+}
+function calculate() {
+const shape = shapeSelect.value;
+const unit = unitSelect.value;
+const config = shapeConfigs[shape];
+const values = {};
+let valid = true;
+config.inputs.forEach(function(field) {
+const val = parseFloat(document.getElementById("inp-" + field.id).value);
+if (isNaN(val) || val < 0) valid = false;
+values[field.id] = val;
+});
+const resPerim = document.getElementById("res-perim");
+const resArea = document.getElementById("res-area");
+const fPerim = document.getElementById("formula-perim");
+const fArea = document.getElementById("formula-area");
+if (!valid) {
+resPerim.textContent = "—";
+resArea.textContent = "—";
+return;
+}
+const out = config.calc(values);
+resPerim.textContent = Number(out.perim.toFixed(2)) + " " + unit;
+resArea.textContent = Number(out.area.toFixed(2)) + " " + unit + "²";
+fPerim.textContent = out.fPerim;
+fArea.textContent = out.fArea;
+}
+document.querySelectorAll(".lang-btn").forEach(function(btn) {
+btn.addEventListener("click", function() {
+document.querySelectorAll(".lang-btn").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+updateLanguage(btn.dataset.lang);
+});
+});
+shapeSelect.addEventListener("change", renderInputs);
+unitSelect.addEventListener("change", calculate);
+updateLanguage("fr")
+ </script>
+</body>
+</html>

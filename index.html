@@ -8,18 +8,36 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #121316;
+      background: linear-gradient(135deg, #040914 0%, #0a1936 55%, #061229 100%);
       color: #f1f5f9;
       min-height: 100vh;
-      background-image: radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.15), transparent 45%),
-                        radial-gradient(circle at 60% 70%, rgba(234, 179, 8, 0.12), transparent 40%);
+      overflow-x: hidden;
     }
+
+    /* Animated Digital Network Canvas */
+    #network-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 24px 8%;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      background: rgba(4, 9, 20, 0.55);
+      backdrop-filter: blur(8px);
     }
     .logo { font-weight: 700; font-size: 18px; letter-spacing: 0.5px; color: #fff; }
     .nav-links a {
@@ -27,27 +45,45 @@
       text-decoration: none;
       margin-left: 24px;
       font-size: 14px;
+      transition: color 0.3s ease;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover { color: #38bdf8; }
 
     .hero {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      padding: 70px 8%;
+      align-items: flex-start;
+      padding: 60px 8%;
       gap: 40px;
     }
-    .hero-left { flex: 1; min-width: 300px; }
-    .hero-right { flex: 1; min-width: 300px; }
+    .hero-left {
+      flex: 1;
+      min-width: 300px;
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+    .hero-right {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      animation: fadeUp 1.1s ease-out forwards;
+    }
 
     .profile-pic {
       width: 110px;
       height: 110px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
       margin-bottom: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .profile-pic:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
     }
 
     h1 {
@@ -56,9 +92,21 @@
       line-height: 1.15;
       margin-bottom: 20px;
       letter-spacing: -1px;
+      min-height: 106px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     }
+    .cursor {
+      display: inline-block;
+      color: #38bdf8;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
     .subtitle {
-      color: #94a3b8;
+      color: #cbd5e1;
       font-size: 16px;
       line-height: 1.6;
       max-width: 440px;
@@ -67,49 +115,90 @@
     .btn {
       display: inline-block;
       padding: 14px 28px;
-      background-color: rgba(255,255,255,0.08);
+      background-color: rgba(14, 165, 233, 0.18);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 6px;
       font-size: 14px;
       cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn:hover { background-color: rgba(255,255,255,0.16); }
+    .btn:hover {
+      background-color: rgba(14, 165, 233, 0.35);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
 
     .info-panel {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 32px;
+      background: rgba(6, 15, 34, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 28px;
       border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.3s ease;
     }
-    .info-panel h2 { font-size: 20px; font-weight: 400; margin-bottom: 16px; color: #e2e8f0; }
+    .info-panel:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .info-panel h2 { font-size: 19px; font-weight: 500; margin-bottom: 14px; color: #e2e8f0; }
+
     .skill-tag {
       display: inline-block;
-      background: rgba(255,255,255,0.07);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 6px 14px;
       border-radius: 20px;
       font-size: 13px;
       margin: 4px 4px 4px 0;
-      color: #cbd5e1;
+      color: #e0f2fe;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
-    #status-msg { margin-top: 16px; color: #eab308; font-size: 14px; }
+    .skill-tag:hover {
+      transform: translateY(-3px);
+      background-color: rgba(56, 189, 248, 0.3);
+      color: #fff;
+    }
+
+    .project-link {
+      display: block;
+      padding: 14px 16px;
+      margin-top: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 8px;
+      color: #34d399;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-link:hover {
+      background: rgba(16, 185, 129, 0.22);
+      color: #fff;
+      transform: translateX(6px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .project-link span { display: block; color: #cbd5e1; font-size: 12px; font-weight: 400; margin-top: 3px; }
+    #status-msg { margin-top: 16px; color: #38bdf8; font-size: 14px; font-weight: 500; }
   </style>
 </head>
 <body>
+
+  <canvas id="network-bg"></canvas>
 
   <nav>
     <div class="logo">yohannes.</div>
     <div class="nav-links">
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="https://github.com/yohannes-wordofa" target="_blank">GitHub ↗️</a>
+      <a href="#projects">Projects</a>
+      <a href="https://github.com" target="_blank">GitHub ↗️</a>
     </div>
   </nav>
 
   <section class="hero" id="about">
     <div class="hero-left">
       <img src="profile.jpg.jpeg" alt="Yohannes Wordofa" class="profile-pic">
-      <h1>technology that builds real solutions</h1>
+      <h1><span id="typed-text"></span><span class="cursor">|</span></h1>
       <p class="subtitle">
         IT Technician based in Valais, Switzerland. Transitioning into modern web development, automation, and AI-assisted systems.
       </p>
@@ -117,15 +206,27 @@
       <p id="status-msg"></p>
     </div>
 
-    <div class="hero-right" id="skills">
-      <div class="info-panel">
+    <div class="hero-right">
+      <div class="info-panel" id="projects">
+        <h2>My Live Web Applications</h2>
+        <a href="credit-calculator.html" class="project-link">
+          🇨🇭 Swiss Credit & Interest Calculator →
+          <span>Real banking amortization calculator (HTML, CSS, JavaScript)</span>
+        </a>
+        <a href="school-interest.html" class="project-link" style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8;">
+          🎓 Calculateur d'Intérêts (EPASC Martigny) →
+          <span>Simplified interest calculator built for school math (Noël 2026)</span>
+        </a>
+      </div>
+
+      <div class="info-panel" id="skills">
         <h2>Core Stack & Focus</h2>
         <div class="skill-tag">HTML5 & CSS3</div>
         <div class="skill-tag">JavaScript</div>
         <div class="skill-tag">Git & GitHub</div>
         <div class="skill-tag">IT Infrastructure</div>
         <div class="skill-tag">AI & Automation</div>
-        <p class="subtitle" style="margin-top: 20px; margin-bottom: 0; font-size: 14px;">
+        <p class="subtitle" style="margin-top: 16px; margin-bottom: 0; font-size: 14px;">
           Languages: English (Fluent), French (B1), Amharic, Tigrigna.<br>
           Currently preparing for Powercoders Talent Bridge 2027.
         </p>
@@ -134,10 +235,82 @@
   </section>
 
   <script>
-    function showContact() {
-      document.getElementById("status-msg").innerText = "📍 Sion, Switzerland | Available for 2027 IT & Automation opportunities.";
+    // 1. Typing Effect
+    const textToType = "technology that builds real solutions";
+    let index = 0;
+    function typeWriter() {
+      if (index < textToType.length) {
+        document.getElementById("typed-text").innerHTML += textToType.charAt(index);
+        index++;
+        setTimeout(typeWriter, 55);
+      }
     }
+    window.onload = typeWriter;
+
+    function showContact() {
+      document.getElementById("status-msg").innerText = "📍 Sierre / Sion, Switzerland | Available for 2027 IT & Automation opportunities.";
+    }
+
+    // 2. Digital Technology Glowing Network Background
+    const canvas = document.getElementById("network-bg");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        radius: Math.random() * 2.2 + 1
+      });
+    }
+
+    function animateNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        let p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        // Draw glowing node
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.85)";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#38bdf8";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Connect nearby nodes with lines
+        for (let j = i + 1; j < particles.length; j++) {
+          let p2 = particles[j];
+          let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = "rgba(56, 189, 248, " + (1 - dist / 140) * 0.35 + ")";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNetwork);
+    }
+    animateNetwork();
   </script>
 
 </body>
-</html>
+</html
