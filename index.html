@@ -185,6 +185,150 @@
       .tl-item { width: 100%; left: 0 !important; text-align: left !important; padding-left: 44px; padding-right: 12px; }
       .tl-item::after { left: 9px !important; right: auto !important; }
     }
+    /* Split Contact Section */
+    .contact-sec {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 80px 24px 48px;
+    }
+    .contact-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+      letter-spacing: 1px;
+    }
+    .contact-title span { color: var(--orange); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      font-size: 0.96rem;
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--orange);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .info-text small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .info-text a, .info-text span {
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.96rem;
+    }
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .social-btn:hover { background: var(--orange); border-color: var(--orange); }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 24px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-form textarea {
+      border-radius: 20px;
+      min-height: 150px;
+      resize: vertical;
+      margin-bottom: 20px;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--orange); }
+    .send-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 2px solid var(--orange);
+      color: #ffffff;
+      padding: 6px 6px 6px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .send-btn:hover { background: rgba(249, 115, 22, 0.16); }
+    .send-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .copy-bar {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 28px 24px 40px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 820px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -353,16 +497,55 @@
     </blockquote>
     <cite>— Henri Poincaré</cite>
   </section>
-  <footer id="contact">
-    <h2>Get In Touch</h2>
-    <p>Open to ICT apprenticeships (<em>stage / apprentissage</em>) and junior web development opportunities in Switzerland.</p>
-    <div class="links">
-      <a href="mailto:yohannes.wordofa@edu.vs.ch">📧 yohannes.wordofa@edu.vs.ch</a>
-      <a href="https://github.com" target="_blank">💻 GitHub Profile</a>
+<section id="contact" class="contact-sec">
+    <h2 class="contact-title">GET IN <span>TOUCH</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>DON'T BE SHY !</h3>
+        <p>Feel free to get in touch with me. I am always open to discussing ICT apprenticeships (<em>stage / apprentissage</em>), web development projects, or collaboration opportunities in Switzerland.</p>
+
+        <div class="info-row">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <small>MAIL ME</small>
+            <a href="mailto:yohannes.wordofa@edu.vs.ch">yohannes.wordofa@edu.vs.ch</a>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <small>CALL ME</small>
+            <a href="tel:+41783323110">+41 78 332 31 10</a>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://github.com" target="_blank" class="social-btn" title="GitHub">GH</a>
+          <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn">in</a>
+          <a href="mailto:yohannes.wordofa@edu.vs.ch" class="social-btn" title="Email">@</a>
+        </div>
+      </div>
+
+      <form id="contact-form" class="contact-form">
+        <div class="form-row">
+          <input type="text" id="c-name" placeholder="YOUR NAME" required />
+          <input type="email" id="c-email" placeholder="YOUR EMAIL" required />
+          <input type="text" id="c-subject" placeholder="YOUR SUBJECT" required />
+        </div>
+        <textarea id="c-message" placeholder="YOUR MESSAGE" required></textarea>
+        <button type="submit" class="send-btn">
+          SEND MESSAGE
+          <span class="send-circle">➤</span>
+        </button>
+      </form>
     </div>
+
+  </section>
+
+  <footer class="copy-bar">
     <p>© 2026 Yohannes Wordofa • Valais, Switzerland</p>
   </footer>
-
 <script>
     const btns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".panel");
@@ -459,6 +642,15 @@
       requestAnimationFrame(animateTech);
     }
     animateTech();
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value.trim();
+      const email = document.getElementById("c-email").value.trim();
+      const subject = document.getElementById("c-subject").value.trim();
+      const message = document.getElementById("c-message").value.trim();
+      const body = "From: " + name + " (" + email + ")\n\n" + message;
+      window.location.href = "mailto:yohannes.wordofa@edu.vs.ch?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
   </script>
 </body>
 </html>
