@@ -75,6 +75,26 @@
       .hero-desc { margin-left: auto; margin-right: auto; }
       .photo-box { order: -1; }
     }
+    .hero-wrapper {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.08), transparent 50%),
+                  linear-gradient(180deg, #060b19 0%, #0b1120 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    #tech-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero {
+      position: relative;
+      z-index: 1;
+    }
   </style>
 </head>
 <body>
@@ -259,52 +279,6 @@
         });
       }
     }
-    initParticles();
-
-    function animateTech() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = 0; i < particles.length; i++) {
-        let p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          let p2 = particles[j];
-          let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 115) {
-            ctx.beginPath();
-            ctx.strokeStyle = "rgba(56, 189, 248, " + (1 - dist / 115) * 0.28 + ")";
-            ctx.lineWidth = 1;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
-
-        if (mouse.x !== null && mouse.y !== null) {
-          let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-          if (mDist < mouse.radius) {
-            ctx.beginPath();
-            ctx.strokeStyle = "rgba(245, 158, 11, " + (1 - mDist / mouse.radius) * 0.75 + ")";
-            ctx.lineWidth = 1.3;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(animateTech);
-    }
-    animateTech();
   </script>
 </body>
 </html>
