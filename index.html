@@ -52,6 +52,12 @@
     .panel h3 { font-size: 1.3rem; margin-bottom: 10px; }
     .panel p { color: #334155; margin-bottom: 12px; }
     .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .skill-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+    .skill-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; }
+    .skill-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; color: #0f172a; margin-bottom: 8px; }
+    .skill-top span:last-child { color: var(--orange); }
+    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), #fb923c); border-radius: 999px; }
     .pill { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
     .proj-sec { max-width: 1080px; margin: 0 auto; padding: 76px 24px; }
     .proj-sec .heading h2 { color: #fff; }
@@ -147,18 +153,34 @@
         <h3>Yohannes Wordofa — Aspiring ICT Apprentice &amp; Web Developer</h3>
         <p>I am an enthusiastic coder based in Valais, Switzerland, eager to contribute to team success through hard work, problem-solving, and strong attention to detail. I enjoy turning real-world school and everyday problems into interactive browser tools.</p>
         <p>Currently preparing for <strong>Powercoders Talent Bridge 2027</strong> and pursuing an ICT apprenticeship (<em>apprentissage / stage</em>) in software or web development.</p>
-      </div>
-      <div id="t-skills" class="panel">
-        <h3>Technologies, IDEs &amp; Developer Workflow</h3>
-        <p><strong>Web &amp; Programming:</strong> HTML5, CSS3, Responsive Design, JavaScript (ES6+), DOM Manipulation, SVG Graphics.</p>
-        <p><strong>IDEs &amp; Tools:</strong> Visual Studio Code, Git, GitHub Desktop, GitHub Pages, Live Server, Chrome DevTools.</p>
-        <div class="pills">
-          <span class="pill">HTML5</span>
-          <span class="pill">CSS3</span>
-          <span class="pill">JavaScript</span>
-          <span class="pill">VS Code</span>
-          <span class="pill">Git &amp; GitHub</span>
-          <span class="pill">GitHub Pages</span>
+   <div id="t-skills" class="panel">
+        <h3>Skills &amp; Developer Tools (Student Progress)</h3>
+        <p>As an IT student at EPASC Martigny &amp; Powercoders candidate, I track my learning progress honestly and update these levels as I build new projects:</p>
+        <div class="skill-bars">
+          <div class="skill-item">
+            <div class="skill-top"><span>HTML5</span><span>65%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>CSS3 &amp; Responsive UI</span><span>55%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 55%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>JavaScript (ES6+)</span><span>40%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 40%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>VS Code (IDE)</span><span>60%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 60%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Git &amp; GitHub</span><span>50%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Python (Beginner)</span><span>15%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 15%;"></div></div>
+          </div>
         </div>
       </div>
       <div id="t-edu" class="panel">
