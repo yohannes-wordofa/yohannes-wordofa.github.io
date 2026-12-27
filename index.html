@@ -228,7 +228,7 @@
     <p>© 2026 Yohannes Wordofa • Valais, Switzerland</p>
   </footer>
 
-  <script>
+<script>
     const btns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".panel");
     btns.forEach(function(btn) {
@@ -239,11 +239,12 @@
         document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });
-    // Interactive Tech Constellation Animation
+
     const canvas = document.getElementById("tech-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
-    const mouse = { x: null, y: null, radius: 150 };
+    const mouse = { x: null, y: null, radius: 220 };
+    const colors = ["#38bdf8", "#f59e0b", "#a855f7"];
 
     function resizeCanvas() {
       canvas.width = canvas.parentElement.offsetWidth;
@@ -262,25 +263,6 @@
       mouse.x = null;
       mouse.y = null;
     });
-
-    const colors = ["#38bdf8", "#f59e0b", "#818cf8"];
-
-    function initParticles() {
-      particles = [];
-      const count = Math.min(65, Math.floor(canvas.width / 16));
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.7,
-          vy: (Math.random() - 0.5) * 0.7,
-          size: Math.random() * 2.2 + 1.2,
-          color: colors[i % colors.length]
-        });
-      }
-    }
-    const colors = ["#38bdf8", "#f59e0b", "#a855f7"];
-    mouse.radius = 220;
 
     function initParticles() {
       particles = [];
