@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦁 አምበሳ Sudoku — Le Sudoku des Animaux</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-grad: radial-gradient(circle at top, #13223f 0%, #070d19 65%);
+      --card: #111b2e;
+      --cell: #1a2742;
+      --cell-fixed: #0c1424;
+      --orange: #f97316;
+      --gold: #fbbf24;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --error: #ef4444;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Ethiopic', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 48px;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .back-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: background 0.2s;
+    }
+    .back-link:hover { background: rgba(56, 189, 248, 0.2); }
+
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-pill {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sound-btn {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .sound-btn:hover { border-color: var(--orange); }
+
+    /* Header */
+    header {
+      text-align: center;
+      max-width: 580px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 4px 18px rgba(249, 115, 22, 0.28);
+    }
+    h1 span { color: var(--orange); }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Mode Selector */
+    .mode-bar {
+      display: flex;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--orange), #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+    }
+
+    /* Vocab Banner */
+    .vocab-banner {
+      background: linear-gradient(135deg, rgba(17, 27, 46, 0.95), rgba(26, 39, 66, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 10px 18px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      color: var(--cyan);
+      text-align: center;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Sudoku Board */
+    .board {
+      display: grid;
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 1 / 1;
+      border: 3px solid var(--cyan);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.2), 0 16px 36px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+    }
+    .board.size-6 { grid-template-columns: repeat(6, 1fr); }
+    .board.size-9 { grid-template-columns: repeat(9, 1fr); }
+
+    .cell {
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      background: var(--cell);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .board.size-6 .cell { font-size: clamp(1.45rem, 5.5vw, 2rem); }
+    .board.size-9 .cell { font-size: clamp(1.05rem, 3.8vw, 1.45rem); }
+
+    /* 6x6 Block Borders (2x3) */
+    .board.size-6 .cell[data-col="2"] { border-right: 3px solid var(--cyan); }
+    .board.size-6 .cell[data-row="1"],
+    .board.size-6 .cell[data-row="3"] { border-bottom: 3px solid var(--cyan); }
+
+    /* 9x9 Block Borders (3x3) */
+    .board.size-9 .cell[data-col="2"],
+    .board.size-9 .cell[data-col="5"] { border-right: 3px solid var(--cyan); }
+    .board.size-9 .cell[data-row="2"],
+    .board.size-9 .cell[data-row="5"] { border-bottom: 3px solid var(--cyan); }
+
+    .cell.fixed {
+      background: var(--cell-fixed);
+      cursor: default;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.12);
+    }
+    .cell.selected {
+      background: rgba(249, 115, 22, 0.32);
+      outline: 2px solid var(--orange);
+      z-index: 2;
+    }
+    .cell.same-animal {
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .cell.conflict {
+      background: rgba(239, 68, 68, 0.38) !important;
+      animation: shake 0.25s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+
+    /* Animal Pad */
+    .animal-pad {
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      max-width: 450px;
+      margin-bottom: 18px;
+    }
+    .animal-pad.size-6 { grid-template-columns: repeat(6, 1fr); }
+    .animal-pad.size-9 { grid-template-columns: repeat(9, 1fr); gap: 5px; }
+
+    .animal-btn {
+      background: linear-gradient(180deg, #18253f 0%, #111b2e 100%);
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 10px 2px;
+      font-size: 1.55rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .animal-pad.size-9 .animal-btn { font-size: 1.25rem; padding: 8px 1px; }
+    .animal-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--orange);
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.25);
+    }
+
+    /* Action Buttons */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 480px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #fff;
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), #ea580c);
+      border-color: var(--orange);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+
+    .status {
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      min-height: 26px;
+      color: var(--orange);
+    }
+
+    /* Celebration Modal & Confetti */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 25, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .win-card {
+      background: linear-gradient(145deg, #13223f, #0d1629);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 32px 26px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(251, 191, 36, 0.3);
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .win-trophy { font-size: 3.4rem; margin-bottom: 10px; }
+    .win-card h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .win-card p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .win-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+    .stat-box small { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .stat-box strong { font-size: 1.15rem; color: var(--cyan); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 190;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Retour au Portfolio</a>
+    <div class="hud-pills">
+      <div class="hud-pill" title="Chronomètre">⏱️ <span id="timer">00:00</span></div>
+      <div class="hud-pill" title="Parties gagnées">🏆 <span id="wins">0</span></div>
+      <button id="sound-toggle" class="sound-btn" onclick="toggleSound()">🔊 Son : ON</button>
+    </div>
+  </div>
+
+  <header>
+    <h1>🦁 አምበሳ <span>Sudoku</span></h1>
+    <p id="rule-text" class="subtitle">Le Sudoku des Animaux — Place chaque animal une seule fois par ligne, colonne et bloc 2×3.</p>
+  </header>
+
+  <div class="mode-bar">
+    <button id="btn-mode-6" class="mode-btn active" onclick="setMode(6)">Grille 6×6 (Classique)</button>
+    <button id="btn-mode-9" class="mode-btn" onclick="setMode(9)">Grille 9×9 (Expert)</button>
+  </div>
+
+  <div id="vocab" class="vocab-banner">Clique sur une case vide, puis choisis un animal !</div>
+
+  <div id="board" class="board size-6"></div>
+
+  <div id="pad" class="animal-pad size-6"></div>
+
+  <div class="controls">
+    <button class="btn btn-primary" onclick="newGame()">Nouvelle Partie</button>
+    <button class="btn" onclick="checkWin(true)">Vérifier</button>
+    <button class="btn" onclick="giveHint()">Indice 💡</button>
+    <button class="btn" onclick="clearCell()">Effacer</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <!-- Congratulations Modal -->
+  <div id="win-modal" class="modal-backdrop">
+    <div class="win-card">
+      <div class="win-trophy">🎉🦁🏆</div>
+      <h2>Félicitations ! Congratulations !</h2>
+      <p>Bravo ! Tu as résolu <strong>🦁 አምበሳ Sudoku</strong> avec succès !</p>
+      <div class="win-stats">
+        <div class="stat-box">
+          <small>Temps</small>
+          <strong id="final-time">00:00</strong>
+        </div>
+        <div class="stat-box">
+          <small>Mode</small>
+          <strong id="final-mode">6×6</strong>
+        </div>
+        <div class="stat-box">
+          <small>Victoires</small>
+          <strong id="final-wins">1</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;" onclick="closeWinAndNext()">
+        🎮 Jouer une nouvelle grille →
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const ALL_ANIMALS = [
+      { icon: "🦁", name: "Le Lion (አምበሳ)" },
+      { icon: "🐘", name: "L'Éléphant" },
+      { icon: "🦒", name: "La Girafe" },
+      { icon: "🦓", name: "Le Zèbre" },
+      { icon: "🦊", name: "Le Renard" },
+      { icon: "🐧", name: "Le Pingouin" },
+      { icon: "🐢", name: "La Tortue" },
+      { icon: "🦉", name: "Le Hibou" },
+      { icon: "🐬", name: "Le Dauphin" }
+    ];
+
+    const BASE_6 = [
+      [0, 1, 2, 3, 4, 5],
+      [3, 4, 5, 0, 1, 2],
+      [1, 2, 0, 4, 5, 3],
+      [4, 5, 3, 1, 2, 0],
+      [2, 0, 1, 5, 3, 4],
+      [5, 3, 4, 2, 0, 1]
+    ];
+
+    const BASE_9 = [
+      [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      [3, 4, 5, 6, 7, 8, 0, 1, 2],
+      [6, 7, 8, 0, 1, 2, 3, 4, 5],
+      [1, 2, 0, 4, 5, 3, 7, 8, 6],
+      [4, 5, 3, 7, 8, 6, 1, 2, 0],
+      [7, 8, 6, 1, 2, 0, 4, 5, 3],
+      [2, 0, 1, 5, 3, 4, 8, 6, 7],
+      [5, 3, 4, 8, 6, 7, 2, 0, 1],
+      [8, 6, 7, 2, 0, 1, 5, 3, 4]
+    ];
+
+    let gridSize = 6;
+    let solution = [];
+    let puzzle = [];
+    let fixed = [];
+    let selected = null;
+    let gameWon = false;
+
+    // Timer & Score
+    let secondsElapsed = 0;
+    let timerInterval = null;
+    let totalWins = parseInt(localStorage.getItem("anbessa_wins") || "0", 10);
+    document.getElementById("wins").textContent = totalWins;
+
+    // Web Audio Sound Synthesizer (No external MP3 files needed)
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playTone(freq, type, duration, delay = 0) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playSound(kind) {
+      if (kind === "select") playTone(440, "sine", 0.08);
+      else if (kind === "place") playTone(587.33, "triangle", 0.14);
+      else if (kind === "error") {
+        playTone(190, "sawtooth", 0.16);
+        playTone(150, "sawtooth", 0.2, 0.12);
+      } else if (kind === "hint") {
+        playTone(523.25, "sine", 0.12);
+        playTone(783.99, "sine", 0.2, 0.1);
+      } else if (kind === "win") {
+        playTone(523.25, "triangle", 0.18, 0);
+        playTone(659.25, "triangle", 0.18, 0.15);
+        playTone(783.99, "triangle", 0.18, 0.30);
+        playTone(1046.50, "triangle", 0.45, 0.45);
+      }
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("sound-toggle").textContent = soundOn ? "🔊 Son : ON" : "🔇 Son : OFF";
+      if (soundOn) playSound("select");
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return m + ":" + s;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsElapsed = 0;
+      document.getElementById("timer").textContent = "00:00";
+      timerInterval = setInterval(() => {
+        if (!gameWon) {
+          secondsElapsed++;
+          document.getElementById("timer").textContent = formatTime(secondsElapsed);
+        }
+      }, 1000);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function setMode(size) {
+      gridSize = size;
+      document.getElementById("btn-mode-6").classList.toggle("active", size === 6);
+      document.getElementById("btn-mode-9").classList.toggle("active", size === 9);
+      document.getElementById("rule-text").textContent =
+        size === 6
+          ? "Le Sudoku des Animaux — Place chaque animal une seule fois par ligne, colonne et bloc 2×3."
+          : "Mode Expert 9×9 — Place chacun des 9 animaux une seule fois par ligne, colonne et bloc 3×3.";
+      playSound("select");
+      renderPad();
+      newGame();
+    }
+
+    function generateBoard() {
+      const animalsPool = shuffle(ALL_ANIMALS).slice(0, gridSize);
+      window.currentAnimals = animalsPool;
+      const map = shuffle(Array.from({ length: gridSize }, (_, i) => i));
+
+      if (gridSize === 6) {
+        let rows = [];
+        shuffle([0, 1, 2]).forEach(b => rows.push(...shuffle([b * 2, b * 2 + 1])));
+        let cols = [];
+        shuffle([0, 1]).forEach(s => cols.push(...shuffle([s * 3, s * 3 + 1, s * 3 + 2])));
+        solution = Array.from({ length: 6 }, (_, r) =>
+          Array.from({ length: 6 }, (_, c) => map[BASE_6[rows[r]][cols[c]]])
+        );
+      } else {
+        let rows = [];
+        shuffle([0, 1, 2]).forEach(b => rows.push(...shuffle([b * 3, b * 3 + 1, b * 3 + 2])));
+        let cols = [];
+        shuffle([0, 1, 2]).forEach(s => cols.push(...shuffle([s * 3, s * 3 + 1, s * 3 + 2])));
+        solution = Array.from({ length: 9 }, (_, r) =>
+          Array.from({ length: 9 }, (_, c) => map[BASE_9[rows[r]][cols[c]]])
+        );
+      }
+
+      puzzle = solution.map(row => row.slice());
+      fixed = Array.from({ length: gridSize }, () => Array(gridSize).fill(true));
+
+      const toRemove = gridSize === 6 ? 18 : 42;
+      let removed = 0;
+      while (removed < toRemove) {
+        const r = Math.floor(Math.random() * gridSize);
+        const c = Math.floor(Math.random() * gridSize);
+        if (puzzle[r][c] !== -1) {
+          puzzle[r][c] = -1;
+          fixed[r][c] = false;
+          removed++;
+        }
+      }
+    }
+
+    function renderPad() {
+      const padEl = document.getElementById("pad");
+      padEl.className = "animal-pad size-" + gridSize;
+      padEl.innerHTML = "";
+      window.currentAnimals.forEach((animal, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "animal-btn";
+        btn.textContent = animal.icon;
+        btn.title = animal.name;
+        btn.onclick = () => placeAnimal(idx);
+        padEl.appendChild(btn);
+      });
+    }
+
+    function hasConflict(row, col, val) {
+      for (let i = 0; i < gridSize; i++) {
+        if (i !== col && puzzle[row][i] === val) return true;
+        if (i !== row && puzzle[i][col] === val) return true;
+      }
+      const boxH = gridSize === 6 ? 2 : 3;
+      const boxW = 3;
+      const startR = Math.floor(row / boxH) * boxH;
+      const startC = Math.floor(col / boxW) * boxW;
+      for (let r = startR; r < startR + boxH; r++) {
+        for (let c = startC; c < startC + boxW; c++) {
+          if ((r !== row || c !== col) && puzzle[r][c] === val) return true;
+        }
+      }
+      return false;
+    }
+
+    function renderBoard() {
+      const boardEl = document.getElementById("board");
+      boardEl.className = "board size-" + gridSize;
+      boardEl.innerHTML = "";
+      const selectedVal = selected ? puzzle[selected.r][selected.c] : -1;
+
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.dataset.row = r;
+          cell.dataset.col = c;
+          if (fixed[r][c]) cell.classList.add("fixed");
+          if (selected && selected.r === r && selected.c === c) cell.classList.add("selected");
+
+          const val = puzzle[r][c];
+          if (val !== -1) {
+            cell.textContent = window.currentAnimals[val].icon;
+            if (selectedVal !== -1 && val === selectedVal) cell.classList.add("same-animal");
+            if (hasConflict(r, c, val)) cell.classList.add("conflict");
+          }
+
+          cell.onclick = () => {
+            playSound("select");
+            selected = { r, c };
+            if (val !== -1) {
+              document.getElementById("vocab").textContent =
+                window.currentAnimals[val].icon + " — " + window.currentAnimals[val].name;
+            }
+            renderBoard();
+          };
+          boardEl.appendChild(cell);
+        }
+      }
+    }
+
+    function placeAnimal(idx) {
+      if (gameWon) return;
+      document.getElementById("vocab").textContent =
+        window.currentAnimals[idx].icon + " — " + window.currentAnimals[idx].name;
+      if (!selected || fixed[selected.r][selected.c]) return;
+
+      puzzle[selected.r][selected.c] = idx;
+      document.getElementById("status").textContent = "";
+
+      if (hasConflict(selected.r, selected.c, idx)) {
+        playSound("error");
+      } else {
+        playSound("place");
+      }
+      renderBoard();
+      checkWin(false);
+    }
+
+    function clearCell() {
+      if (gameWon || !selected || fixed[selected.r][selected.c]) return;
+      puzzle[selected.r][selected.c] = -1;
+      document.getElementById("status").textContent = "";
+      playSound("select");
+      renderBoard();
+    }
+
+    function giveHint() {
+      if (gameWon) return;
+      const empties = [];
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          if (puzzle[r][c] !== solution[r][c]) empties.push({ r, c });
+        }
+      }
+      if (empties.length === 0) return;
+      const pick = empties[Math.floor(Math.random() * empties.length)];
+      puzzle[pick.r][pick.c] = solution[pick.r][pick.c];
+      selected = { r: pick.r, c: pick.c };
+      const animal = window.currentAnimals[solution[pick.r][pick.c]];
+      document.getElementById("vocab").textContent = "Indice 💡 : " + animal.icon + " — " + animal.name;
+      playSound("hint");
+      renderBoard();
+      checkWin(false);
+    }
+
+    function checkWin(manualClick) {
+      const statusEl = document.getElementById("status");
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          if (puzzle[r][c] === -1) {
+            if (manualClick) {
+              playSound("error");
+              statusEl.style.color = "#f97316";
+              statusEl.textContent = "Il reste encore des cases vides !";
+            }
+            return;
+          }
+          if (puzzle[r][c] !== solution[r][c]) {
+            if (manualClick) {
+              playSound("error");
+              statusEl.style.color = "#ef4444";
+              statusEl.textContent = "Oups ! Vérifie les animaux surlignés en rouge.";
+            }
+            return;
+          }
+        }
+      }
+
+      // Victory!
+      if (!gameWon) {
+        gameWon = true;
+        clearInterval(timerInterval);
+        totalWins++;
+        localStorage.setItem("anbessa_wins", totalWins);
+        document.getElementById("wins").textContent = totalWins;
+        document.getElementById("final-time").textContent = formatTime(secondsElapsed);
+        document.getElementById("final-mode").textContent = gridSize + "×" + gridSize;
+        document.getElementById("final-wins").textContent = totalWins;
+        playSound("win");
+        launchConfetti();
+        setTimeout(() => {
+          document.getElementById("win-modal").classList.add("open");
+        }, 450);
+      }
+    }
+
+    function closeWinAndNext() {
+      document.getElementById("win-modal").classList.remove("open");
+      newGame();
+    }
+
+    function newGame() {
+      gameWon = false;
+      selected = null;
+      document.getElementById("status").textContent = "";
+      document.getElementById("vocab").textContent = "Clique sur une case vide, puis choisis un animal !";
+      generateBoard();
+      renderPad();
+      renderBoard();
+      startTimer();
+    }
+
+    // Confetti Celebration Effect
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: ["#f97316", "#38bdf8", "#fbbf24", "#22c55e", "#a855f7"][Math.floor(Math.random() * 5)],
+        vy: Math.random() * 3 + 2.5,
+        vx: (Math.random() - 0.5) * 2
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+        });
+        frames++;
+        if (frames < 160) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // Start initial game
+    window.currentAnimals = ALL_ANIMALS.slice(0, 6);
+    newGame();
+  </script>
+</body>
+</html>
