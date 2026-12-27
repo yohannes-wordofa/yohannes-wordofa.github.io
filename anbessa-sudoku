@@ -1,8 +1,0 @@
-<div class="card">
-        <div>
-          <h3>🦁 አምበሳ Sudoku — Le Sudoku des Animaux</h3>
-          <p>Jeu de logique 6×6 entièrement en français remplaçant les chiffres par 6 animaux, avec générateur de grilles aléatoires et vérification en temps réel.</p>
-          <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Logique 6×6</span></div>
-        </div>
-        <a href="anbessa-sudoku.html" class="cta">Jouer en ligne →</a>
-      </div
