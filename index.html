@@ -147,6 +147,44 @@
       font-size: 0.9rem;
       color: #334155;
     }
+    .edu-cap { text-align: center; font-size: 2.2rem; margin-bottom: 10px; }
+    .timeline { position: relative; max-width: 780px; margin: 10px auto 24px; padding: 10px 0; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #cbd5e1;
+      transform: translateX(-50%);
+    }
+    .tl-item { position: relative; width: 50%; padding: 14px 32px; }
+    .tl-item.left { left: 0; text-align: right; }
+    .tl-item.right { left: 50%; text-align: left; }
+    .tl-item::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      background: var(--orange);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--orange);
+      z-index: 1;
+    }
+    .tl-item.left::after { right: -7px; }
+    .tl-item.right::after { left: -7px; }
+    .tl-item h4 { font-size: 1.05rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .tl-school { font-weight: 700; font-size: 0.9rem; color: var(--orange); margin-bottom: 2px; }
+    .tl-date { font-size: 0.84rem; color: #475569; font-weight: 600; margin-bottom: 4px; }
+    .tl-desc { font-size: 0.86rem; color: #64748b; }
+    @media (max-width: 680px) {
+      .timeline::before { left: 16px; }
+      .tl-item { width: 100%; left: 0 !important; text-align: left !important; padding-left: 44px; padding-right: 12px; }
+      .tl-item::after { left: 9px !important; right: auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -205,11 +243,11 @@
         <p>As an IT student at EPASC Martigny &amp; Powercoders candidate, I track my learning progress honestly and update these circles as I build new projects:</p>
         <div class="circle-grid">
           <div class="circle-card">
-            <div class="ring-meter" style="--pct: 65;"><span>65%</span></div>
+            <div class="ring-meter" style="--pct: 40;"><span>65%</span></div>
             <div class="circle-label">HTML5</div>
           </div>
           <div class="circle-card">
-            <div class="ring-meter" style="--pct: 55;"><span>55%</span></div>
+            <div class="ring-meter" style="--pct: 35;"><span>55%</span></div>
             <div class="circle-label">CSS3 &amp; UI</div>
           </div>
           <div class="circle-card">
@@ -217,11 +255,11 @@
             <div class="circle-label">JavaScript</div>
           </div>
           <div class="circle-card">
-            <div class="ring-meter" style="--pct: 60;"><span>60%</span></div>
+            <div class="ring-meter" style="--pct: 40;"><span>60%</span></div>
             <div class="circle-label">VS Code</div>
           </div>
           <div class="circle-card">
-            <div class="ring-meter" style="--pct: 50;"><span>50%</span></div>
+            <div class="ring-meter" style="--pct: 40;"><span>50%</span></div>
             <div class="circle-label">Git &amp; GitHub</div>
           </div>
           <div class="circle-card">
@@ -229,8 +267,48 @@
             <div class="circle-label">Python</div>
           </div>
         </div>
+        <div id="t-edu" class="panel">
+        <div class="edu-cap">🎓</div>
+        <div class="timeline">
+          <div class="tl-item left">
+            <h4>Pre-Apprenticeship Integration Program (PIA)</h4>
+            <div class="tl-school">EPASC Martigny, Switzerland</div>
+            <div class="tl-date">08.2026 – Present</div>
+            <div class="tl-desc">Focus on Swiss workplace integration, technical career orientation, and professional communication.</div>
+          </div>
+
+          <div class="tl-item right">
+            <h4>Early Language Encouragement Program (EPL)</h4>
+            <div class="tl-school">EPASC Sion, Switzerland</div>
+            <div class="tl-date">08.2024 – 07.2026</div>
+            <div class="tl-desc">Intensive French language courses (achieved B1 level) and academic integration in Valais.</div>
+          </div>
+
+          <div class="tl-item left">
+            <h4>Bachelor of Arts (BA) in Management</h4>
+            <div class="tl-school">Addis Ababa Rift Valley University, Ethiopia</div>
+            <div class="tl-date">09.2013 – 07.2015</div>
+            <div class="tl-desc">Core coursework in organizational operations, project coordination, and resource planning.</div>
+          </div>
+
+          <div class="tl-item right">
+            <h4>Diploma in Information Technology (IT Technician)</h4>
+            <div class="tl-school">Misrak Polytechnic College, Addis Ababa, Ethiopia</div>
+            <div class="tl-date">09.2009 – 07.2011</div>
+            <div class="tl-desc">Technical training in computer hardware, operating systems, networking fundamentals, and database administration.</div>
+          </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 18px;"><strong>Languages:</strong></p>
+        <div class="pills" style="justify-content: center;">
+          <span class="pill">Amharic (Native)</span>
+          <span class="pill">Tigrigna (Native)</span>
+          <span class="pill">English (B2)</span>
+          <span class="pill">French (B1)</span>
+        </div>
       </div>
-  <section id="projects" class="proj-sec">
+      </div>
+        <section id="projects" class="proj-sec">
     <div class="heading">
       <h2>My Live Web Applications</h2>
       <p>Interactive projects built from scratch and hosted on GitHub Pages</p>
