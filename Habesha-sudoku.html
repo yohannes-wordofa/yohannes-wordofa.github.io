@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- saved from url=(0095)file:///C:/Users/yohan/OneDrive/Documents/GitHub/yohannes-wordofa.github.io/habesha-sudoku.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🦁 Habesha Sudoku — Le Sudoku des Animaux</title>
   <style>
     :root {
@@ -306,21 +306,21 @@
  <canvas id="confetti-canvas"></canvas>
 
   <div class="top-bar">
-    <a href="index.html" class="back-link">← Retour au Portfolio</a>
+    <a href="file:///C:/Users/yohan/OneDrive/Documents/GitHub/yohannes-wordofa.github.io/index.html" class="back-link">← Retour au Portfolio</a>
     <div class="audio-toggles">
-      <button id="music-toggle" class="toggle-btn" onclick="toggleMusic()">🎵 Musique : OFF</button>
+      <button id="music-toggle" class="toggle-btn active" onclick="toggleMusic()">🎵 Musique : ON</button>
       <button id="sfx-toggle" class="toggle-btn active" onclick="toggleSfx()">🔊 Son : ON</button>
     </div>
   </div>
   <header>
    <h1 style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-  <img src="habesha-logo.png" alt="habesha Logo" style="width: 42px; height: 42px; object-fit: cover; border-radius: 50%; border: 2px solid #f97316;" />
+  <img src="./🦁 Habesha Sudoku — Le Sudoku des Animaux_files/habesha-logo.png" alt="habesha Logo" style="width: 42px; height: 42px; object-fit: cover; border-radius: 50%; border: 2px solid #f97316;">
   <span>Habesha <span style="color: var(--orange);">Sudoku</span></span>
 </h1>
 </header>
 
   <div class="stats-bar">
-    <div class="stat-pill" id="timer-display">⏱️ 00:00</div>
+    <div class="stat-pill" id="timer-display">⏱️ 02:29</div>
     <div class="stat-pill" id="wins-display">🏆 Victoires : 0</div>
   </div>
 
@@ -331,9 +331,9 @@
 
   <div id="vocab" class="vocab-banner">Clique sur une case vide, puis choisis un animal !</div>
 
-  <div id="board" class="board grid-6"></div>
+  <div id="board" class="board grid-6"><div class="cell fixed" data-row="0" data-col="0">🐧</div><div class="cell" data-row="0" data-col="1"></div><div class="cell fixed" data-row="0" data-col="2">🐘</div><div class="cell" data-row="0" data-col="3"></div><div class="cell" data-row="0" data-col="4"></div><div class="cell" data-row="0" data-col="5"></div><div class="cell fixed" data-row="1" data-col="0">🦓</div><div class="cell fixed" data-row="1" data-col="1">🦒</div><div class="cell fixed" data-row="1" data-col="2">🦊</div><div class="cell" data-row="1" data-col="3"></div><div class="cell" data-row="1" data-col="4"></div><div class="cell" data-row="1" data-col="5"></div><div class="cell fixed" data-row="2" data-col="0">🦊</div><div class="cell" data-row="2" data-col="1"></div><div class="cell" data-row="2" data-col="2"></div><div class="cell selected" data-row="2" data-col="3"></div><div class="cell" data-row="2" data-col="4"></div><div class="cell fixed" data-row="2" data-col="5">🐧</div><div class="cell fixed" data-row="3" data-col="0">🐘</div><div class="cell fixed" data-row="3" data-col="1">🐧</div><div class="cell" data-row="3" data-col="2"></div><div class="cell" data-row="3" data-col="3"></div><div class="cell fixed" data-row="3" data-col="4">🦊</div><div class="cell" data-row="3" data-col="5"></div><div class="cell fixed" data-row="4" data-col="0">🦁</div><div class="cell fixed" data-row="4" data-col="1">🐘</div><div class="cell fixed" data-row="4" data-col="2">🐧</div><div class="cell" data-row="4" data-col="3"></div><div class="cell fixed" data-row="4" data-col="4">🦒</div><div class="cell fixed" data-row="4" data-col="5">🦊</div><div class="cell fixed" data-row="5" data-col="0">🦒</div><div class="cell" data-row="5" data-col="1"></div><div class="cell fixed" data-row="5" data-col="2">🦓</div><div class="cell fixed" data-row="5" data-col="3">🐧</div><div class="cell" data-row="5" data-col="4"></div><div class="cell" data-row="5" data-col="5"></div></div>
 
-  <div id="pad" class="animal-pad"></div>
+  <div id="pad" class="animal-pad"><button class="animal-btn" title="Le Lion (አንበሳ)">🦁</button><button class="animal-btn" title="L'Éléphant">🐘</button><button class="animal-btn" title="La Girafe">🦒</button><button class="animal-btn" title="Le Zèbre">🦓</button><button class="animal-btn" title="Le Renard">🦊</button><button class="animal-btn" title="Le Pingouin">🐧</button></div>
 
   <div class="controls">
     <button class="btn btn-primary" onclick="newGame()">Nouvelle Partie</button>
@@ -788,5 +788,6 @@
     renderPad();
     newGame();
   </script>
-</body>
-</html>
+
+
+</body></html>
