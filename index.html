@@ -691,7 +691,7 @@
     document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'FR' : 'EN';
 
     document.querySelectorAll('[data-en]').forEach(el => {
-     el.textContent = el.getAttribute(data-${currentLang});
+    el.textContent = el.getAttribute('data-' + currentLang);
     });
   }
 </script>
