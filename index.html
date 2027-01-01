@@ -351,7 +351,7 @@
   <canvas id="tech-canvas"></canvas>
     <section id="home" class="hero">
 <div>
-       <p class="hello" data-en="Hello<span>.</span>" data-fr="Bonjour<span>.</span>">Hello<span>.</span></p>
+      <p class="hello" data-en="Hello." data-fr="Bonjour.">Hello<span>.</span></p>
        <div class="name-row">
          <span class="bar"></span>
          <span class="hero-name" data-en="I'm Yohannes Wordofa" data-fr="Je suis Yohannes Wordofa">I'm Yohannes Wordofa</span>
@@ -691,7 +691,7 @@
     document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'FR' : 'EN';
 
     document.querySelectorAll('[data-en]').forEach(el => {
-      el.textContent = el.getAttribute(data-${currentLang});
+     el.textContent = el.getAttribute(data-${currentLang});
     });
   }
 </script>
