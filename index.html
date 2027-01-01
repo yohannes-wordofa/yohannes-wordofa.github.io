@@ -5,10 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yohannes Wordofa — Junior Web Developer</title>
-  <button id="lang-toggle" onclick="toggleLanguage()" style="background: transparent; border: 1px solid #f97316; color: #f97316; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-weight: 600;">
-  FR
-</button>
-  <style>
+   <style>
     :root {
       --bg-dark: #0b1120;
       --bg-card: #131c31;
@@ -341,10 +338,11 @@
       <a href="#home" class="brand">Yohannes <span>Wordofa</span></a>
       <nav>
         <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#home" data-en="Home" data-fr="Accueil">Home</a></li>
+          <li><a href="#about" data-en="About" data-fr="À propos">About</a></li>
+          <li><a href="#projects" data-en="Projects" data-fr="Projets">Projects</a></li>
+          <li><a href="#contact" data-en="Contact" data-fr="Contact">Contact</a></li>
+          <li><button id="lang-toggle" onclick="toggleLanguage()" style="background: transparent; border: 1px solid #f97316; color: #f97316; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-weight: 600;">FR</button></li>
         </ul>
       </nav>
     </div>
